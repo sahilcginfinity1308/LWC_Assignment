@@ -1,19 +1,343 @@
+/* ============================================
+   PORTFOLIO CARD — MAIN WRAPPER
+   ============================================ */
+.portfolio-wrapper {
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14);
+    background: #ffffff;
+    max-width: 860px;
+    margin: 1.5rem auto;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.portfolio-hero {
+    position: relative;
+    background: linear-gradient(135deg, #0070d2 0%, #1589ee 50%, #00a1e0 100%);
+    padding: 2.5rem 2rem 3rem;
+    text-align: center;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* ============================================
+   PHOTO
+   ============================================ */
+.photo-container {
+    flex-shrink: 0;
+}
+
 .portfolio-photo {
-    width: 150px;
-    height: 150px;
+    width: 120px;
+    height: 120px;
     border-radius: 50%;
     object-fit: cover;
+    border: 4px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portfolio-photo:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.photo-placeholder {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    border: 4px solid rgba(255, 255, 255, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ============================================
+   HERO TEXT
+   ============================================ */
+.hero-text {
+    text-align: center;
+}
+
+.portfolio-name {
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    line-height: 1.2;
 }
 
 .portfolio-title {
-    color: #706e6b;
-    font-weight: 600;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.06rem;
     text-transform: uppercase;
-    font-size: 0.8rem;
-    letter-spacing: 0.05rem;
+    margin: 0;
 }
 
-.portfolio-badge {
-    margin-right: 0.5rem;
-    margin-bottom: 0.5rem;
+/* ============================================
+   SOCIAL LINK BUTTONS
+   ============================================ */
+.social-links {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 0.5rem;
+}
+
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.social-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+    opacity: 0.92;
+}
+
+.github-btn {
+    background: #24292e;
+    color: #ffffff;
+}
+
+.linkedin-btn {
+    background: #0a66c2;
+    color: #ffffff;
+}
+
+.resume-btn {
+    background: #ffffff;
+    color: #0070d2;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+/* ============================================
+   PORTFOLIO BODY
+   ============================================ */
+.portfolio-body {
+    padding: 2rem;
+    background: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* ============================================
+   SECTIONS
+   ============================================ */
+.portfolio-section {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e8e8e8;
+    transition: box-shadow 0.2s ease;
+}
+
+.portfolio-section:last-child {
+    margin-bottom: 0;
+}
+
+.portfolio-section:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.section-heading {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08rem;
+    color: #0070d2;
+    margin: 0 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e8f4fd;
+}
+
+/* ============================================
+   BIO
+   ============================================ */
+.portfolio-bio {
+    color: #3e3e3c;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ============================================
+   SKILLS
+   ============================================ */
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.skill-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #e8f4fd, #d1e9f8);
+    color: #0070d2;
+    border: 1px solid #bee3f8;
+    transition: transform 0.15s ease, background 0.15s ease;
+    cursor: default;
+}
+
+.skill-badge:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(135deg, #0070d2, #1589ee);
+    color: #ffffff;
+    border-color: transparent;
+}
+
+/* ============================================
+   CONTACT GRID
+   ============================================ */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.85rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-radius: 10px;
+    background: #f3f7fb;
+    border: 1px solid #dce9f5;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-item:hover {
+    background: #e8f4fd;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 112, 210, 0.1);
+    border-color: #b3d4f0;
+}
+
+.contact-icon-wrap {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.email-icon   { background: #fff3e0; color: #f97316; }
+.phone-icon   { background: #f0fdf4; color: #22c55e; }
+.web-icon     { background: #f0f9ff; color: #0ea5e9; }
+.github-icon  { background: #f6f8fa; color: #24292e; }
+.linkedin-icon{ background: #e8f0fe; color: #0a66c2; }
+.resume-icon  { background: #faf5ff; color: #7c3aed; }
+
+.contact-detail {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.contact-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+    color: #706e6b;
+}
+
+.contact-value {
+    font-size: 0.82rem;
+    color: #3e3e3c;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ============================================
+   MESSAGES (error / empty state)
+   ============================================ */
+.portfolio-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 3rem 2rem;
+    text-align: center;
+}
+
+.error-message {
+    color: #c23934;
+    background: #fdf3f2;
+}
+
+.empty-message {
+    color: #706e6b;
+    background: #fafaf9;
+}
+
+.empty-hint {
+    font-size: 0.85rem;
+    color: #aeacab;
+    margin: 0;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (min-width: 600px) {
+    .portfolio-hero {
+        padding: 3rem 2.5rem 3.5rem;
+    }
+
+    .portfolio-photo,
+    .photo-placeholder {
+        width: 140px;
+        height: 140px;
+    }
+
+    .portfolio-name {
+        font-size: 2.4rem;
+    }
 }

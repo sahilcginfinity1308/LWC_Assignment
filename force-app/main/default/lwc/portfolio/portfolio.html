@@ -1,76 +1,158 @@
 <template>
-    <lightning-card title="My Portfolio" icon-name="standard:account">
+    <div class="portfolio-wrapper">
         <template if:true={hasAccount}>
-            <div class="slds-p-around_medium">
-                <div class="slds-grid slds-gutters slds-wrap">
-                    <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-text-align_center">
-                        <template if:true={account.Photo_URL__c}>
-                            <img src={account.Photo_URL__c} alt={account.Name} class="portfolio-photo" />
-                        </template>
-                        <template if:false={account.Photo_URL__c}>
-                            <lightning-icon icon-name="utility:user" size="large"></lightning-icon>
-                        </template>
+            <!-- Hero Header -->
+            <div class="portfolio-hero">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <!-- Photo -->
+                    <div class="photo-container">
+                        <img src={photoUrl} alt={account.Name} class="portfolio-photo" />
                     </div>
-                    <div class="slds-col slds-size_1-of-1 slds-medium-size_9-of-12">
-                        <h1 class="slds-text-heading_large">{account.Name}</h1>
+
+                    <!-- Name & Title -->
+                    <div class="hero-text">
+                        <h1 class="portfolio-name">{account.Name}</h1>
                         <template if:true={account.Professional_Title__c}>
                             <p class="portfolio-title">{account.Professional_Title__c}</p>
                         </template>
-                        <template if:true={account.Description}>
-                            <p class="slds-p-vertical_small">{account.Description}</p>
-                        </template>
+                    </div>
 
-                        <template if:true={skills.length}>
-                            <div class="slds-p-vertical_small">
-                                <template for:each={skills} for:item="skill">
-                                    <span key={skill.key} class="slds-badge portfolio-badge">{skill.label}</span>
-                                </template>
-                            </div>
+                    <!-- Social Link Buttons -->
+                    <div class="social-links">
+                        <template if:true={account.GitHub_URL__c}>
+                            <a href={account.GitHub_URL__c} target="_blank" class="social-btn github-btn">
+                                <lightning-icon icon-name="utility:apex" size="x-small" class="social-icon"></lightning-icon>
+                                GitHub
+                            </a>
                         </template>
+                        <template if:true={account.LinkedIn_URL__c}>
+                            <a href={account.LinkedIn_URL__c} target="_blank" class="social-btn linkedin-btn">
+                                <lightning-icon icon-name="utility:people" size="x-small" class="social-icon"></lightning-icon>
+                                LinkedIn
+                            </a>
+                        </template>
+                        <template if:true={resumeLink}>
+                            <a href={resumeLink} target="_blank" class="social-btn resume-btn">
+                                <lightning-icon icon-name="utility:download" size="x-small" class="social-icon"></lightning-icon>
+                                Resume
+                            </a>
+                        </template>
+                    </div>
+                </div>
+            </div>
 
-                        <div class="slds-p-vertical_small">
-                            <template if:true={account.Email__c}>
-                                <p>
-                                    <lightning-icon icon-name="utility:email" size="x-small"></lightning-icon>
-                                    <a href={emailLink}>{account.Email__c}</a>
-                                </p>
-                            </template>
-                            <template if:true={account.Phone}>
-                                <p>
-                                    <lightning-icon icon-name="utility:call" size="x-small"></lightning-icon>
-                                    {account.Phone}
-                                </p>
-                            </template>
-                            <template if:true={account.Website}>
-                                <p>
-                                    <lightning-icon icon-name="utility:world" size="x-small"></lightning-icon>
-                                    <a href={account.Website} target="_blank">{account.Website}</a>
-                                </p>
-                            </template>
-                            <template if:true={account.LinkedIn_URL__c}>
-                                <p>
-                                    <a href={account.LinkedIn_URL__c} target="_blank">LinkedIn</a>
-                                </p>
-                            </template>
-                            <template if:true={account.GitHub_URL__c}>
-                                <p>
-                                    <a href={account.GitHub_URL__c} target="_blank">GitHub</a>
-                                </p>
+            <!-- Body Content -->
+            <div class="portfolio-body">
+
+                <!-- About -->
+                <template if:true={account.Description}>
+                    <div class="portfolio-section">
+                        <h2 class="section-heading">About Me</h2>
+                        <p class="portfolio-bio">{account.Description}</p>
+                    </div>
+                </template>
+
+                <!-- Skills -->
+                <template if:true={skills.length}>
+                    <div class="portfolio-section">
+                        <h2 class="section-heading">Skills</h2>
+                        <div class="skills-container">
+                            <template for:each={skills} for:item="skill">
+                                <span key={skill.key} class="skill-badge">{skill.label}</span>
                             </template>
                         </div>
+                    </div>
+                </template>
+
+                <!-- Contact -->
+                <div class="portfolio-section">
+                    <h2 class="section-heading">Contact</h2>
+                    <div class="contact-grid">
+                        <template if:true={account.Email__c}>
+                            <a href={emailLink} class="contact-item">
+                                <div class="contact-icon-wrap email-icon">
+                                    <lightning-icon icon-name="utility:email" size="small"></lightning-icon>
+                                </div>
+                                <div class="contact-detail">
+                                    <span class="contact-label">Email</span>
+                                    <span class="contact-value">{account.Email__c}</span>
+                                </div>
+                            </a>
+                        </template>
+                        <template if:true={account.Phone}>
+                            <div class="contact-item">
+                                <div class="contact-icon-wrap phone-icon">
+                                    <lightning-icon icon-name="utility:call" size="small"></lightning-icon>
+                                </div>
+                                <div class="contact-detail">
+                                    <span class="contact-label">Phone</span>
+                                    <span class="contact-value">{account.Phone}</span>
+                                </div>
+                            </div>
+                        </template>
+                        <template if:true={account.Website}>
+                            <a href={account.Website} target="_blank" class="contact-item">
+                                <div class="contact-icon-wrap web-icon">
+                                    <lightning-icon icon-name="utility:world" size="small"></lightning-icon>
+                                </div>
+                                <div class="contact-detail">
+                                    <span class="contact-label">Website</span>
+                                    <span class="contact-value">{account.Website}</span>
+                                </div>
+                            </a>
+                        </template>
+                        <template if:true={account.GitHub_URL__c}>
+                            <a href={account.GitHub_URL__c} target="_blank" class="contact-item">
+                                <div class="contact-icon-wrap github-icon">
+                                    <lightning-icon icon-name="utility:apex" size="small"></lightning-icon>
+                                </div>
+                                <div class="contact-detail">
+                                    <span class="contact-label">GitHub</span>
+                                    <span class="contact-value">{account.GitHub_URL__c}</span>
+                                </div>
+                            </a>
+                        </template>
+                        <template if:true={account.LinkedIn_URL__c}>
+                            <a href={account.LinkedIn_URL__c} target="_blank" class="contact-item">
+                                <div class="contact-icon-wrap linkedin-icon">
+                                    <lightning-icon icon-name="utility:people" size="small"></lightning-icon>
+                                </div>
+                                <div class="contact-detail">
+                                    <span class="contact-label">LinkedIn</span>
+                                    <span class="contact-value">{account.LinkedIn_URL__c}</span>
+                                </div>
+                            </a>
+                        </template>
+                        <template if:true={resumeLink}>
+                            <a href={resumeLink} target="_blank" class="contact-item">
+                                <div class="contact-icon-wrap resume-icon">
+                                    <lightning-icon icon-name="utility:download" size="small"></lightning-icon>
+                                </div>
+                                <div class="contact-detail">
+                                    <span class="contact-label">Resume</span>
+                                    <span class="contact-value">Download CV</span>
+                                </div>
+                            </a>
+                        </template>
                     </div>
                 </div>
             </div>
         </template>
 
         <template if:true={error}>
-            <div class="slds-p-around_medium slds-text-color_error">{error}</div>
+            <div class="portfolio-message error-message">
+                <lightning-icon icon-name="utility:error" size="small"></lightning-icon>
+                <span>{error}</span>
+            </div>
         </template>
 
         <template if:true={showEmptyState}>
-            <div class="slds-p-around_medium">
-                No portfolio account found. Mark an Account record's "Is Portfolio Account" checkbox to display it here.
+            <div class="portfolio-message empty-message">
+                <lightning-icon icon-name="utility:account" size="medium"></lightning-icon>
+                <p>No portfolio account found.</p>
+                <p class="empty-hint">Mark an Account record&#39;s &#34;Is Portfolio Account&#34; checkbox to display it here.</p>
             </div>
         </template>
-    </lightning-card>
+    </div>
 </template>

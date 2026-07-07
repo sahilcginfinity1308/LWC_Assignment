@@ -37,6 +37,11 @@
         <editable>true</editable>
         <readable>true</readable>
     </fieldPermissions>
+    <fieldPermissions>
+        <field>Account.Resume_URL__c</field>
+        <editable>true</editable>
+        <readable>true</readable>
+    </fieldPermissions>
     <objectPermissions>
         <object>Account</object>
         <allowCreate>false</allowCreate>

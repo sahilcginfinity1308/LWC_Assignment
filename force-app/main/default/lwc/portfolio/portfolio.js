@@ -1,5 +1,7 @@
 import { LightningElement, wire } from 'lwc';
 import getPortfolioAccount from '@salesforce/apex/PortfolioController.getPortfolioAccount';
+import PORTFOLIO_PHOTO from '@salesforce/resourceUrl/PortfolioPhoto';
+import PORTFOLIO_RESUME from '@salesforce/resourceUrl/Sahil_Resume';
 
 export default class Portfolio extends LightningElement {
     account;
@@ -36,6 +38,14 @@ export default class Portfolio extends LightningElement {
 
     get emailLink() {
         return this.account && this.account.Email__c ? `mailto:${this.account.Email__c}` : '';
+    }
+
+    get photoUrl() {
+        return this.account && this.account.Photo_URL__c ? this.account.Photo_URL__c : PORTFOLIO_PHOTO;
+    }
+
+    get resumeLink() {
+        return this.account && this.account.Resume_URL__c ? this.account.Resume_URL__c : PORTFOLIO_RESUME;
     }
 
     reduceError(error) {
